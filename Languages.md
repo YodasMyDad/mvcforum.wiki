@@ -10,7 +10,7 @@ Throughout the site, you will see the following ways to get your language string
 
 **Views**
 
-`Html.Lang("Some.Key")`
+`Html.Lang("Some.Key")`  
 `Html.LanguageString("Some.Key")`
 
 Both the same. First one introduced as shorter.
