@@ -65,3 +65,21 @@ That's it
 That is everything you need to do, to start querying against the database from one of the Repositories. For example I could use the MVCforumcontext and  now get back all BannedWord's ordered by date added like so.
 
 `_context.BannedWord.OrderBy(x => x.DateAdded).ToList()`
+
+# Adding A New Database Field
+
+One of the most common scenarios are people wanting to add in new fields to the database and use them.
+
+A quick example would be adding a new field to the 'Topic' table. We'll add a new field called 'SubTitle' into the Topic table, this is just a nvarchar(200) field (nullable) that we can allow the user to enter an optional sub title of a topic (No idea why you would want this, but its just for example purposes).
+
+Once you have added the field into the DB, its as simple as adding adding two lines of code. Firstly open
+
+MVCForum.Domain.DomainModel.Topic.cs
+
+And add in the following line and save it (Notice the name is the same as the field name, and you must add virtual)
+
+`public string SubTitle { get; set; }`
+
+Rebuild and you are done, this will now read and save the field as long as its present in your objects. 
+
+For example to add this to the 'create topic' you will simply need to add a field called SubTitle to the 'CreateTopicViewModel' and if this field has a value when its received by the createtopic action it will be mapped and saved automatically.
