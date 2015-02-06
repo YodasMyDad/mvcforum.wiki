@@ -83,3 +83,75 @@ In this action, a view model containing the post id of the down-voted post is pa
 This example code implies the existence of two instances of the down-vote badge: one awarded to the user making the down-vote and one awarded to the user receiving the down-vote. These badges are different, but they are the same type of badge.
 
 Typically the controller actions that call for badge processing are themselves called via Ajax when an activity takes place in the forum, in this case a user down-voting a post.
+
+# Creating an Instance of a Badge Type
+
+## Step 1: Create a Class
+
+Badge instances equate to classes, so create a new class:
+
+    public class MyBadgeInstance {
+    }
+
+You can create this in any assembly. You will need to reference the MVCForum dll named "MVCForum.Domain.dll".
+
+## Step 2: Inherit from the Badge Type Interface
+
+Each badge type in the system is defined by an interface. For example, the up-vote badge type is defined by the interface IVoteUpBadge,  which is part of the "MVCForum.Domain.Interfaces.Badges" namespace.
+
+To make a new instance of a badge type you make a class that inherits from the required badge type interface. For example:
+
+    public class MyBadgeInstance : IVoteUpBadge {
+    }
+
+## Step 3: Implement the Rule Method
+
+Badges are awarded according to rules. When you create a badge instance, you must supply the rule. Each badge interface will require you to implement the method `Rule`, typically as follows:
+
+    public class MyBadgeInstance : IVoteUpBadge {
+        public bool Rule(MembershipUser user)
+        {
+            // Example of getting a service within a badge
+            // var postService = DependencyResolver.Current.GetService<IPostService>();
+            return false;
+        }
+    }
+You can use the MVCForum services to run custom methods to see if the user passed as a parameter should be awarded the badge, and return true if the badge should be awarded. For example, the rule might calculate whether the user has sufficient points to acquire the badge. There are about 10 badges shipped with the forum, so you can check those for examples too.
+
+You can assume that the user has been updated for the related activity BEFORE the rule is called. For example, if the badge is for a certain threshold of votes then you can assume that the triggering vote has already been applied to the user. You can also assume that MVCForum has determined whether or not the user has the badge before the rule is called. In other words by default badges are not awarded twice to the same user.
+
+## Step 4: Decorate the Class with Attributes
+
+MVCForum analyses the badge classes using reflection, and it expects some attributes to be present on each class, as follows:
+
+* Id: specifies a Guid value that uniquely identifies your badge instance 
+* Name: a meaningful name for your badge (Uses a language string so can be localised)
+* DisplayName: a name used in the web pages for your badge (Uses a language string so can be localised)
+* Description: some friendly text describing your badge 
+* Image: the name of an image file that will be displayed as the badge
+* AwardsPoints: The amount of points the badge awards if it is given to the user
+
+Badge images are found in the forum root Content/Badges so just place your image there and it will be picked up by name.
+
+For example:
+
+    namespace Badge.PosterVoteUp
+    {
+        [Id("2ac1fc11-2f9e-4d5a-9df4-29715f10b6d1")]
+        [Name("PosterVoteUp")]
+        [DisplayName("Badge.PosterVoteUpBadge.Name")]
+        [Description("Badge.PosterVoteUpBadge.Desc")]
+        [Image("PosterVoteUpBadge.png")]
+        [AwardsPoints(2)]
+        public class PosterVoteUpBadge : IVoteUpBadge
+        {
+            public bool Rule(MembershipUser user)
+            {
+                return user.Posts != null && user.Posts.Any(post => post.Votes.Count > 0);
+            }
+        }
+    }  
+
+## Step 5: Build and Copy the Assembly
+
+Compile the assembly that contains your new badge class. Drop the DLL into the MVCForum web apps bin folder. MVCForum will detect and load the new badge at application start up.
