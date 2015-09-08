@@ -4,7 +4,7 @@ We have developed a really easy to use permission administration UI, which is al
 
 # Adding A Custom Permission Type
 
-You can add new permission types for a role per category, for example you may want to add a permission that hides the email subscribe/unsubscribe link for a specific role in a specific category.
+You can add new permission types very quickly and use it straight away, for example you may want to add a permission that hides the email subscribe/unsubscribe link for a specific role in a specific category.
 
 This is very simple to do, firstly create your 'Permission Type' name by logging into the admin section and going to
 
@@ -28,4 +28,13 @@ Next is to apply it in your code, and you can use it exactly like the built in p
 
 `!Model.Permissions[AppConstants.PermissionHideSubscribeButton].IsTicked`
 
-I can wrap this around the subscribe link HTML, so if its been ticked to hide the subscribe it won't show - If its not ticked then it will show.
+I can wrap this around the subscribe link HTML, so if it's been ticked to hide the subscribe it won't show - If it's not ticked then it will show.
+
+If you want to get permissions manually in your code, that's easy too. Just use the RoleService to grab the permissions for a category and a user's role.
+
+`var permissions = RoleService.GetPermissions(category, UsersRole);`  
+`permissions["YourCustomPermissionName"].IsTicked`
+
+Global permissions are returned with the call above, but if you just want to get global permissions you call the same method, but pass in null for the category.
+
+`var permissions = RoleService.GetPermissions(null, UsersRole); `
