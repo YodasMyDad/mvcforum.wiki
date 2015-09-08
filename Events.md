@@ -1,11 +1,13 @@
-MVCForum allows you to handle events that occur during forum activity. These events are provided with MVCForum:
+MVCForum allows you to handle events that occur during forum activity. These Before and After events are provided with MVCForum:
 
 * Badge Awarded
 * Post Marked as Solution
-* New Post
-* New User
+* Post/Topic
+* User Registration
 * Profile Update
-* New Vote
+* Vote
+* Private Message
+* Login
 
 In each case two events are thrown, a "before" event and an "after" event. You can add your own code to MVCForum to handle the events.
 
