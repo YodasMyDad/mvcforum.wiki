@@ -8,5 +8,5 @@ Please find all the documentation listed below
 * [Languages](https://github.com/leen3o/mvcforum/wiki/Languages)
 * [Permissions](https://github.com/leen3o/mvcforum/wiki/Permissions)
 * [Themes](https://github.com/leen3o/mvcforum/wiki/Themes)
-* [Updating The Database (UnitOfWork)](https://github.com/leen3o/mvcforum/wiki/Updating-The-Database---UnitOfWork)
+* [UnitOfWork - Updating Data](https://github.com/leen3o/mvcforum/wiki/UnitOfWork---Updating-Data)
 * [Single Sign On](https://github.com/leen3o/mvcforum/wiki/Single-Sign-On)
