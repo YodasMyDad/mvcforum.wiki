@@ -1,14 +1,15 @@
 ## Swapping Out The Markdown Editor
 
-MVC Forum actually comes with 3 Rich Text Editors build in. MarkDown Editor, TinyMCE (Default) and a BBCode Editors. These can be found in the following folder in your MVC forum installation.
+MVC Forum actually comes with two Rich Text Editors build in. MarkDown Editor and TinyMCE (Default). These can be found in the following folder in your MVC forum installation.
 
 Views > Shared > customeditors
 
-To swap out the TinyMCE with the BBCode or Markdown Editor you just need to change the value in the Web.config for the AppSetting **EditorType**. The following are all available
+To swap out the TinyMCE with the Markdown Editor you just need to change the value in the Web.config for the AppSetting **EditorType**. The following are all available
 
       <add key="EditorType" value="tinymceeditor" />
-      <add key="EditorType" value="bbeditor" />
       <add key="EditorType" value="markdowneditor" />
+
+**IMPORTANT:** Please note that TinyMCE is the main tested editor and has majority of the functionality, it is also the preferred editor by us.
 
 ## Create Your Own
 
