@@ -9,3 +9,4 @@ Please find all the documentation listed below
 * [Permissions](https://github.com/leen3o/mvcforum/wiki/Permissions)
 * [Themes](https://github.com/leen3o/mvcforum/wiki/Themes)
 * [Updating The Database (UnitOfWork)](https://github.com/leen3o/mvcforum/wiki/Updating-The-Database---UnitOfWork)
+* [Single Sign On](https://github.com/leen3o/mvcforum/wiki/Single-Sign-On)
