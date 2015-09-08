@@ -6,9 +6,11 @@ The forum comes with one theme out of the box called Metro. This theme is what o
 
 To create your own custom theme, its as simple as creating a new theme folder in 'Themes' folder giving it a unique name (Try to avoid using spaces in the folder name) and then make sure you have the same folder structure as the main 'Views' tree.
 
-For example, lets say I wanted to create a new Theme called 'MyCleanTheme' I would copy and paste the 'Metro' folder and rename it to 'MyCleanTheme' giving me a folder structure like so (As you can see it mimics the main views folder).
+For example, lets say I wanted to create a new Theme called 'MyCleanTheme' I would copy and paste the 'Metro' folder and rename it to 'MyCleanTheme' giving me a Themes folder that looked like
 
-TODO - ADD IMAGE
+Themes  
+  - Metro  
+  - MyCleanTheme
 
 Once you have this ready, you just need to restart your app (Touch the web.config to recycle the appPool) and then choose your new theme in the 'Configuration' section in the admin.  Once that's changed just open the 'theme.css' in your 'MyCleanTheme' folder and change as you need. You can add new images/replace existing ones etc… all within the CSS.
 
