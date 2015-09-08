@@ -33,7 +33,7 @@ This exports the entire English (United Kingdom) language pack into a CSV, where
 
 Once you have done this, just go through the CSV and change all the English text in the right column the your language. Then, to make sure it imports correct just RENAME the file to your languages ISO Language code.
 
-**TIP! Use Google Docs to save the CSV. Excel won't save foreign characters correctly in CSV.**
+**IMPORTANT! Use Google Docs to save the CSV and export OR use NotePad++ and make sure the encoding is set to UTF-8. Excel won't save foreign characters correctly in CSV.**
 
 You can find a list here of all the ISO language codes.
 
@@ -56,3 +56,11 @@ Once you have you language in the forum, you can now change the forum to use you
 _Configuration >> Default Language_
 
 Choose your newly created language and click save.
+
+## Batch Updating
+
+If you want to make mass changes to a language, just export the language file update it in Google Docs or NotePad++ and resave (UTF-8 don't forget) and then re-import it. 
+
+Make sure you the language you select from the dropdown, matches the language you are importing back in. The forum will add any new language strings, and update values for any existing ones.
+
+This is a super quick way to change the language/wording to match your own style.
