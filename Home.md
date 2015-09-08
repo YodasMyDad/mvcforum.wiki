@@ -1,6 +1,6 @@
 Please find all the documentation listed below
 
-* [Installing](https://github.com/leen3o/mvcforum/wiki/Badges)
+* [Installing](https://github.com/leen3o/mvcforum/wiki/Installing)
 * [Badges](https://github.com/leen3o/mvcforum/wiki/Badges)
 * [Editors](https://github.com/leen3o/mvcforum/wiki/Editors)
 * [Events](https://github.com/leen3o/mvcforum/wiki/Events)
