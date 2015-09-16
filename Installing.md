@@ -5,7 +5,8 @@ There are several ways to install the forum, below is a break down.
 1. Create a Fork on Github
 2. Download the source in a zip from Github
 
-*DEVELOPER NOTE: Before you build in Visual Studio, you must enable Nuget Package Restore so all the Nuget dependencies are downloaded*
+*Developer Note:*  
+Before you build in Visual Studio, you must enable Nuget Package Restore so all the Nuget dependencies are downloaded
 
 **Compiled Version**
 
