@@ -17,7 +17,8 @@ Before you build in Visual Studio, you must enable Nuget Package Restore so all 
 `Install-Package TheMVCForum`
 
 *Nuget Notes*  
-To install using Nuget, make sure you have a blank project where you intend to install MVCForum.   
+To install using Nuget, make sure you have a blank project where you intend to install MVCForum. 
+
 If you need to keep files in the project, Nuget will prompt you to overwrite the web.config. The easiest way is to confirm this, and then once installed open the web.config and put your changes back in OR don't accept then download the MVCForum web.config from github and manually merge in our required sections.
 
 **IMPORTANT: Once you have chosen your method, all you need to do is open the web.config and update the connection string to point to your database/SQL Server instance**
