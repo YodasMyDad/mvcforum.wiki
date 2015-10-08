@@ -67,23 +67,25 @@ That is everything you need to do, to start querying against the database from o
 
 # Adding A New Database Field
 
+**NOTE**: _DO NOT MANUALLY ADD THE FIELD TO THE TABLE, Entity Framework will take care of adding it to the table automatically based on your files below_
+
 One of the most common scenarios are people wanting to add in new fields to the database and use them.
 
-A quick example would be adding a new field to the 'Topic' table. We'll add a new field called 'SubTitle' into the Topic table, this is just a nvarchar(200) field (nullable) that we can allow the user to enter an optional sub title of a topic (No idea why you would want this, but it's just for example purposes).
+As a quick example, let's add a new field to the 'Topic' table. We'll add a new field called 'SubTitle', this will just be a nvarchar(200) field (nullable) that we can allow the user to enter an optional sub title of a topic (_No idea why you would want this, but it's just for example purposes_).
 
-Once you have added the field into the DB, its as simple as adding adding two lines of code. Firstly open
-
-MVCForum.Domain.DomainModel.Topic.cs
+### Topic.cs
 
 And add in the following line and save it (Notice the name is the same as the field name, and you must add virtual)
 
 `public string SubTitle { get; set; }`
 
+### TopicMapping.cs
+
 Then in your TopicMapping file add the following line, to tell SQL about the new property/field
 
 `Property(x => x.SubTitle).IsOptional().HasMaxLength(200);`
 
-Rebuild and you are done, this will now read and save the field as long as its present in your objects. 
+Rebuild and run the application, Entity Framework will add the field to the table on startup. Once you have done this, you could remove both these lines and rebuild and run. It would then delete the field from the table. 
 
 # ViewModels
 
