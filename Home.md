@@ -10,7 +10,3 @@ Please find all the documentation listed below
 * [Themes](https://github.com/leen3o/mvcforum/wiki/Themes)
 * [UnitOfWork - Updating Data](https://github.com/leen3o/mvcforum/wiki/UnitOfWork---Updating-Data)
 * [Single Sign On](https://github.com/leen3o/mvcforum/wiki/Single-Sign-On)
-
-Don't forget to visit our support forum too
-
-[http://support.mvcforum.com](http://support.mvcforum.com)
