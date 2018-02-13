@@ -8,15 +8,13 @@ I'm going to walk you through exactly what we did to add the **BannedWord** tabl
 
 **1) Add your Domain Model**
 
-MVCForum.Domain > DomainModel
+MvcForum.Core > Models > Entities
 
 Your domain model is what you code against/with throughout your application. The name of your class will be the name of your table, so create a class called BannedWord and then add in the properties we want to have as fields in the database.
 
 Add a Constuctor and assign Id to GuidComb.GenerateComb() as this gives us sequential Guids and helps with SQL performance. Here is my domain class for the BannedWord table.
 
-    using System; 
-    using MVCForum.Utilities; 
-    namespace MVCForum.Domain.DomainModel {  
+    namespace MvcForum.Core.Models.Entities {  
         public class BannedWord  {  
             public BannedWord() { 
                 Id = GuidComb.GenerateComb(); 
@@ -30,15 +28,13 @@ Add a Constuctor and assign Id to GuidComb.GenerateComb() as this gives us seque
 
 **2) Map Model to the database**
 
-MVCForum.Data > Mapping
+MvcForum.Core > Data > Mapping
 
 Now we just need to create a Mapping class for this domain model. This one will be pretty simple as we are not doing any joins with other tables. If you want to see how joins are mapped, then have a look in the TopicMapping.cs file.
 
 As you can see we are specifying on the properties how we want the fields created in the Database. Required fields, max length etc...
 
-    using System.Data.Entity.ModelConfiguration; 
-    using MVCForum.Domain.DomainModel; 
-    namespace MVCForum.Data.Mapping {  
+    namespace MvcForum.Core.Data.Mapping {  
         public class BannedWordMapping : EntityTypeConfiguration<BannedWord> {  
             public BannedWordMapping() 
             { 
@@ -53,11 +49,11 @@ As you can see we are specifying on the properties how we want the fields create
 
 Once this is done we need to hook up the table with the Entity Framework context.
 
-MVCForum.Data > Context > MVCForumContext.cs
+MvcForum.Core > Data > Context > MvcForumContext.cs
 
 Add this line where the other DbSet's for the existing tables are
 
-`public DbSet<BannedWord> BannedWord { get; set; }`
+`public virtual DbSet<BannedWord> BannedWord { get; set; }`
 
 That's it. When you build and run the application, Entity Framework will kick in on app start and create the table for you.
 
@@ -86,15 +82,3 @@ Then in your TopicMapping file add the following line, to tell SQL about the new
 `Property(x => x.SubTitle).IsOptional().HasMaxLength(200);`
 
 Rebuild and run the application, Entity Framework will add the field to the table on startup. Once you have done this, you could remove both these lines and rebuild and run. It would then delete the field from the table. 
-
-# ViewModels
-
-If you are trying to add specific functionality to existing entities like Topics or Posts, then don't forget about ViewModels. We use ViewModels to send and receive data from Controllers to views. We try not to send Domain Models on their own.
-
-[https://github.com/leen3o/mvcforum/tree/master/MVCForum.Website/ViewModels](https://github.com/leen3o/mvcforum/tree/master/MVCForum.Website/ViewModels)
-
-For example to add this to the 'create topic' you will simply need to add a field called SubTitle to the 'CreateTopicViewModel' and then you would need to map it onto the domain model in the controller or via a viewmodel mapping method.
-
-Example of some ViewModel mappings can be found in this file:
-
-[https://github.com/leen3o/mvcforum/blob/master/MVCForum.Website/ViewModels/Mapping/ViewModelMapping.cs](https://github.com/leen3o/mvcforum/blob/master/MVCForum.Website/ViewModels/Mapping/ViewModelMapping.cs)
