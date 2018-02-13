@@ -1,13 +1,12 @@
+We still have some events available in the forum, but these will slowly be removed and replaced by the pipelines. The below documentation still applies:
+
 MVCForum allows you to handle events that occur during forum activity. These Before and After events are provided with MVCForum:
 
 * Badge Awarded
 * Post Marked as Solution
-* Post/Topic
-* User Registration
 * Profile Update
 * Vote
 * Private Message
-* Login
 
 In each case two events are thrown, a "before" event and an "after" event. You can add your own code to MVCForum to handle the events.
 
@@ -182,9 +181,6 @@ In the example, the code has registered a handler for the BeforeBadgeAwarded eve
 Each event type is passed two parameters: the sending object that raised the event, and a parameter representing the event arguments. The exact nature of this parameter is event specific, see the page on event types for a detailed description.
 
 The "before" event argument contains a boolean property named "Cancel", regardless of the event type. If you set this property to true then the event will tell the caller NOT to continue processing. For example, if you intercept the "BeforeBadgeAwarded" event and set "Cancel" to true, then the badge system will NOT award the badge.
-
-**Note on Unit of Work**
-When handling events you must assume that a unit of work has already been established, and that "Commit" or "Rollback" will be called for you.
 
 ## Step 4: Build and Copy the Assembly
 
