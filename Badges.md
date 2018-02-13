@@ -36,17 +36,6 @@ Add an enumeration value for your new badge type:
         VoteDown
     }
  
-Map the interface's fully qualified name to the new badge type: 
-
-    public static readonly Dictionary<BadgeType, string> BadgeClassNames = new Dictionary<BadgeType, string>
-                                                    {
-                                                        {BadgeType.VoteUp, "MVCForum.Domain.Interfaces.Badges.IVoteUpBadge"},
-                                                        {BadgeType.MarkAsSolution, "MVCForum.Domain.Interfaces.Badges.IMarkAsSolutionBadge"},
-                                                        {BadgeType.Time, "MVCForum.Domain.Interfaces.Badges.ITimeBadge"},
-                                                        {BadgeType.VoteDown, "MVCForum.Domain.Interfaces.Badges.IVoteDownBadge"}
-    };
- 
-
 (You only need to do steps 1 and 2 to define a new badge type. The remaining steps are concerned with using the new type.)
 
 ## Step 3: Modify a View and a Controller to Process Your New Badges
@@ -152,6 +141,6 @@ For example:
         }
     }  
 
-## Step 5: Build and Copy the Assembly
+## Step 5: Add the badge to the forum config
 
-Compile the assembly that contains your new badge class. Drop the DLL into the MVCForum web apps bin folder. MVCForum will detect and load the new badge at application start up.
+Add the full namespace and class name to the forum.config, then compile the assembly that contains your new badge class. If it's a separate project then drop the DLL into the App_Data/Plugins folder. MVCForum will detect and load the new badge at application start up.
