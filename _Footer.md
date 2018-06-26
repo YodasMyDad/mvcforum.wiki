@@ -1,1 +1,1 @@
-The main website can be found at http://www.mvcforum.com and the support forum http://support.mvcforum.com
+This project is not actively developed anymore
